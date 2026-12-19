@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>妈妈，生日快乐！</title>
+<style>
+body{margin:0;background:radial-gradient(ellipse at top,#fff6df,#efb8ac);display:grid;place-items:center;min-height:100svh;color:#743c39;font:17px/2 "STKaiti",KaiTi,serif;text-align:center}
+main{width:min(90%,440px);margin:20px auto;background:#fffaf0;border-radius:160px 160px 18px 18px;box-shadow:0 18px 60px #80333026;outline:1px solid #d7aa76;outline-offset:-10px;padding:38px 0}
+svg{width:70%;display:block;margin:auto}h1{font-size:clamp(26px,7vw,36px);margin:0;color:#a23246}small{font:italic 18px Georgia;color:#b57948;letter-spacing:2px}
+button{background:#a23246;border:none;border-radius:40px;color:white;padding:13px 27px;font:16px serif;cursor:pointer;margin-top:16px}
+section{animation:rise 1s both;font-size:clamp(15px,4vw,18px)}b{color:#ab3748} @keyframes rise{from{opacity:0;transform:translateY(14px)}} 
+</style><main>
+<svg viewBox="0 0 300 245" aria-label="系着红丝带的郁金香花束">
+<defs><g id="t"><path d="M0 5V137" stroke="#668565" stroke-width="4"/><path d="M0 111Q-41 87 -29 43Q-3 64 0 111M0 121Q35 105 32 60Q8 76 0 121" fill="#87a17a"/><path fill="currentColor" d="M0 20Q-36 19 -27 -38L-14 -27L0 -45L14 -27L27 -38Q36 19 0 20"/><path fill="#fff" opacity=".26" d="M-27 -38Q12 -10 0 20Q-33 17 -27 -38"/><path fill="#922444" opacity=".23" d="M27 -38Q-9 -14 -6 19Q35 22 27 -38"/></g></defs>
+<g transform="translate(150 188)"><use href="#t" transform="rotate(-37) translate(0 -119)" color="#fc9e83"/><use href="#t" transform="rotate(37) translate(0 -119)" color="#ed6375"/><use href="#t" y="-141" color="#db4059"/><use href="#t" transform="rotate(-18) translate(0 -92)" color="#f46074"/><use href="#t" transform="rotate(18) translate(0 -92)" color="#ffad99"/>
+<path d="M0 0C-93 -54 -70 50 0 0C90 -55 72 52 0 0Q-25 40 -45 41M0 0Q15 37 46 44" stroke="#b32e42" stroke-width="9" fill="none"/><circle r="10" fill="#e85360"/></g><g fill="#cd9747" font-size="24"> <text x="57" y="53">✦</text><text x="222" y="48">✧</text><text x="265" y="149">✦</text><text x="18" y="166">✧</text></g></svg>
+<small>Happy Birthday, Mom</small><h1>妈妈，生日快乐！</h1>
+<section hidden>妈妈，今天许愿的时候，<br>记得给自己多留几个愿望。<br>今天换我为你唱生日歌。<p>愿你身体健康，睡得香甜，<br>有空去看喜欢的风景，<br>也有我陪你，慢慢吃好多顿饭。</p><b>妈妈，我爱你 ♥</b></section>
+<button>♪　拆开贺卡，听生日歌</button></main>
+<script>
+let a,btn=document.querySelector('button')
+function song(){
+let t=a.currentTime+.05
+function note(n,v){
+let o=a.createOscillator(),g=a.createGain()
+o.frequency.value=440*2**((n-69)/12)
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+1.8)
+o.connect(g).connect(a.destination);o.start(t);o.stop(t+1.85)}
+let i=0
+for(let n of [67,67,69,67,72,71,67,67,69,67,74,72,67,67,79,76,72,71,69,77,77,76,72,74,72]){
+note(n,.15);note(n+12,.034)
+let bass={2:48,5:43,8:43,11:48,14:48,17:41,21:48,23:43,24:48}[i]
+if(bass)note(bass,.09)
+t+=.59*([0,6,12,19].includes(i)?.75:[1,7,13,20].includes(i)?.25:[5,11,18,24].includes(i)?2:1);i++}
+let end=a.createOscillator();end.onended=song;end.start(t);end.stop(t+1)}
+btn.onclick=async()=>{
+document.querySelector('section').hidden=false
+if(!a){a=new (window.AudioContext||window.webkitAudioContext)();await a.resume();song()}
+else if(a.state==='running')await a.suspend();else await a.resume()
+btn.textContent=a.state==='running'?'Ⅱ　暂停音乐':'♪　继续播放'}
+</script></html>
+
